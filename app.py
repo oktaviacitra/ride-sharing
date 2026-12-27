@@ -37,8 +37,8 @@ plt.rcParams.update({
 @st.cache_data
 def load_data():
     """Muat data bersih yang disimpan dari notebook."""
-    day = pd.read_csv(BASE_DIR / "main_data.csv", parse_dates=["dteday"])
-    hour = pd.read_csv(BASE_DIR / "hour_data.csv", parse_dates=["dteday"])
+    day = pd.read_csv("https://raw.githubusercontent.com/oktaviacitra/ride-sharing/refs/heads/main/main_data.csv", parse_dates=["dteday"])
+    hour = pd.read_csv("https://raw.githubusercontent.com/oktaviacitra/ride-sharing/refs/heads/main/hour_data.csv", parse_dates=["dteday"])
     for df in (day, hour):
         df["day_type"] = df["day_type"].map(DAY_TYPES)
     return day, hour
